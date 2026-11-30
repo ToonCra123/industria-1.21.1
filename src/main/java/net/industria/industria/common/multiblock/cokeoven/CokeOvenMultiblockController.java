@@ -1,5 +1,6 @@
 package net.industria.industria.common.multiblock.cokeoven;
 
+import net.industria.industria.common.registration.IndustriaBlocks;
 import net.industria.industria.common.registration.Registration;
 import net.industria.industria.common.multiblock.MultiblockModelProperties;
 import net.industria.industria.common.recipe.blast.BlastFurnaceRecipe;
@@ -373,7 +374,7 @@ public class CokeOvenMultiblockController extends BlockEntity {
 
             level.setBlock(
                     pos,
-                    Registration.COKE_BRICK.get().defaultBlockState(),
+                    IndustriaBlocks.COKE_BRICK.get().defaultBlockState(),
                     Block.UPDATE_ALL
             );
         }

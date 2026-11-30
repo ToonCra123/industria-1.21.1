@@ -2,6 +2,7 @@ package net.industria.industria.common.item;
 
 import net.industria.industria.common.multiblock.alloyer.AlloyerMultiblockFormer;
 import net.industria.industria.common.multiblock.cokeoven.CokeOvenMultiblockFormer;
+import net.industria.industria.common.registration.IndustriaBlocks;
 import net.industria.industria.common.registration.Registration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -28,7 +29,7 @@ public class WrenchItem extends Item {
         Direction dir = context.getClickedFace();
 
         BlockState clickedBlockState = level.getBlockState(pos);
-        if(clickedBlockState.is(Registration.COKE_BRICK.get())) {
+        if(clickedBlockState.is(IndustriaBlocks.COKE_BRICK.get())) {
             BlockPos origin = CokeOvenMultiblockFormer.FORMER
                     .findOrigin(level, pos);
 
@@ -44,7 +45,7 @@ public class WrenchItem extends Item {
             }
 
             return InteractionResult.sidedSuccess(level.isClientSide);
-        } else if (clickedBlockState.is(Registration.BASIC_CONTROLLER.get())) {
+        } else if (clickedBlockState.is(IndustriaBlocks.BASIC_CONTROLLER.get())) {
             if (!level.isClientSide) {
                 if (AlloyerMultiblockFormer.FORMER.form(level, pos)) {
                     context.getPlayer().displayClientMessage(Component.literal("Valid"), true);
