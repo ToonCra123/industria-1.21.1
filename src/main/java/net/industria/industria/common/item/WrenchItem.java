@@ -1,5 +1,6 @@
 package net.industria.industria.common.item;
 
+import net.industria.industria.common.multiblock.alloyer.AlloyerMultiblockFormer;
 import net.industria.industria.common.multiblock.cokeoven.CokeOvenMultiblockFormer;
 import net.industria.industria.common.registration.Registration;
 import net.minecraft.core.BlockPos;
@@ -44,7 +45,13 @@ public class WrenchItem extends Item {
 
             return InteractionResult.sidedSuccess(level.isClientSide);
         } else if (clickedBlockState.is(Registration.BASIC_CONTROLLER.get())) {
-            // do something
+            if (!level.isClientSide) {
+                if (AlloyerMultiblockFormer.FORMER.form(level, pos)) {
+                    context.getPlayer().displayClientMessage(Component.literal("Valid"), true);
+                } else {
+                    context.getPlayer().displayClientMessage(Component.literal("invalid"), true);
+                }
+            }
         }
         return InteractionResult.PASS;
     }
