@@ -1,5 +1,7 @@
 package net.industria.industria.datagen;
 
+import net.industria.industria.common.registration.IndustriaBlocks;
+import net.industria.industria.common.registration.IndustriaItems;
 import net.industria.industria.common.registration.Registration;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -19,13 +21,13 @@ public class IndustriaRecipes extends RecipeProvider {
     protected void buildRecipes(RecipeOutput output) {
         ShapedRecipeBuilder.shaped(
                         RecipeCategory.BUILDING_BLOCKS,
-                        Registration.STEEL_BLOCK.get()
+                        IndustriaBlocks.STEEL_BLOCK.get()
                 )
                 .pattern("SSS")
                 .pattern("SSS")
                 .pattern("SSS")
-                .define('S', Registration.STEEL_INGOT.get())
-                .unlockedBy("has_steel", has(Registration.STEEL_INGOT.get()))
+                .define('S', IndustriaItems.STEEL_INGOT.get())
+                .unlockedBy("has_steel", has(IndustriaItems.STEEL_INGOT.get()))
                 .save(output);
     }
 }

@@ -1,6 +1,7 @@
 package net.industria.industria.common.multiblock.cokeoven;
 
 import net.industria.industria.Industria;
+import net.industria.industria.common.registration.IndustriaBlocks;
 import net.industria.industria.common.registration.Registration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -61,7 +62,7 @@ public class CokeOvenMultiblockFormer {
                     }
 
                     if (!world.getBlockState(checkPos)
-                            .is(Registration.COKE_BRICK.get())) {
+                            .is(IndustriaBlocks.COKE_BRICK.get())) {
                         return false;
                     }
                 }

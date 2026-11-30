@@ -1,6 +1,7 @@
 package net.industria.industria.datagen;
 
 import net.industria.industria.Industria;
+import net.industria.industria.common.registration.IndustriaBlocks;
 import net.industria.industria.common.registration.Registration;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
@@ -13,15 +14,16 @@ public class IndustriaBlockModels extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
-        simpleBlock(Registration.COKE_BRICK.get());
+        simpleBlock(IndustriaBlocks.COKE_BRICK.get());
         var cokeOvenModel = models().getExistingFile(modLoc("block/coke_oven"));
         simpleBlock(Registration.COKE_OVEN_BLOCK.get(), cokeOvenModel);
         simpleBlock(Registration.COKE_OVEN_CONTROLLER_BLOCK.get(), cokeOvenModel);
-        simpleBlock(Registration.STEEL_BLOCK.get());
-        simpleBlock(Registration.SILVER_ORE.get());
-        simpleBlock(Registration.BASIC_CONTROLLER.get());
+
+        simpleBlock(IndustriaBlocks.STEEL_BLOCK.get());
+        simpleBlock(IndustriaBlocks.SILVER_ORE.get());
+        simpleBlock(IndustriaBlocks.BASIC_CONTROLLER.get());
         simpleBlockWithItem(
-                Registration.STEEL_SCAFFOLDING.get(),
+                IndustriaBlocks.STEEL_SCAFFOLDING.get(),
                 models().cubeBottomTop(
                         "steel_scaffolding",
                         modLoc("block/steel_scaffolding_side"),

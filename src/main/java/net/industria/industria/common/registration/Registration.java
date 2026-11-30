@@ -50,37 +50,6 @@ public class Registration {
                     Industria.MODID
             );
 
-
-    // Blocks
-    public static final DeferredBlock<CokeBrickBlock> COKE_BRICK = BLOCKS.registerBlock("coke_brick", CokeBrickBlock::new,
-            BlockBehaviour.Properties.of().sound(SoundType.DEEPSLATE_BRICKS).explosionResistance(6.0f).strength(2.0f));
-    public static final DeferredBlock<Block> STEEL_SCAFFOLDING = BLOCKS.registerBlock("steel_scaffolding", Block::new,
-            BlockBehaviour.Properties.of().noOcclusion().sound(SoundType.METAL));
-    public static final DeferredBlock<Block> BASIC_CONTROLLER = BLOCKS.registerBlock("basic_controller", Block::new,
-            BlockBehaviour.Properties.of().sound(SoundType.METAL));
-    public static final DeferredBlock<Block> STEEL_BLOCK = BLOCKS.registerBlock("steel_block", Block::new,
-            BlockBehaviour.Properties.of());
-    public static final DeferredBlock<Block> SILVER_ORE = BLOCKS.registerBlock("silver_ore", Block::new,
-            BlockBehaviour.Properties.of());
-
-    // Block Items
-    public static final DeferredItem<BlockItem> COKE_BRICK_ITEM = ITEMS.register("coke_brick",
-            () -> new BlockItem(COKE_BRICK.get(), new Item.Properties()));
-    public static final DeferredItem<BlockItem> STELL_SCAFFOLDING_ITEM = ITEMS.register("steel_scaffolding",
-            () -> new BlockItem(STEEL_SCAFFOLDING.get(), new Item.Properties()));
-    public static final DeferredItem<BlockItem> BASIC_CONTROLLER_ITEM = ITEMS.register("basic_controller",
-            () -> new BlockItem(BASIC_CONTROLLER.get(), new Item.Properties()));
-    public static final DeferredItem<BlockItem> STEEL_BLOCK_ITEM = ITEMS.register("steel_block",
-            () -> new BlockItem(STEEL_BLOCK.get(), new Item.Properties()));
-    public static final DeferredItem<BlockItem> SILVER_ORE_ITEM = ITEMS.register("silver_ore",
-            () -> new BlockItem(SILVER_ORE.get(), new Item.Properties()));
-
-    // Block Entities
-    /*
-    public static final Supplier<BlockEntityType<CokeBrickBlockEntity>> COKE_BRICK_BLOCK_ENTITY = BLOCK_ENTITIES.register("coke_brick_block_entity",
-            () -> BlockEntityType.Builder.of(CokeBrickBlockEntity::new, COKE_BRICK.get()).build(null));
-    */
-
     // Multiblock Blocks
     public static final DeferredBlock<CokeOvenControllerBlock> COKE_OVEN_CONTROLLER_BLOCK = BLOCKS.registerBlock("coke_oven_controller", CokeOvenControllerBlock::new,
             BlockBehaviour.Properties.of().strength(2.0f).noOcclusion());
@@ -102,15 +71,6 @@ public class Registration {
 
 
 
-    // Items
-    public static final DeferredItem<Item> STEEL_INGOT = ITEMS.register("steel_ingot",
-            () -> new Item(new Item.Properties()));
-    public static final DeferredItem<Item> SILVER_INGOT = ITEMS.register("silver_ingot",
-            () -> new Item(new Item.Properties()));
-    public static final DeferredItem<WrenchItem> WRENCH = ITEMS.register("wrench",
-            () -> new WrenchItem(new Item.Properties()));
-
-
     // Recipes Types
     public static final Supplier<RecipeType<BlastFurnaceRecipe>>
             BLAST_FURNACE_RECIPE_TYPE =
@@ -125,22 +85,23 @@ public class Registration {
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> INDUSTRIA_TAB = CREATIVE_MODE_TABS.register("industria_tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.industria"))
             .withTabsBefore(CreativeModeTabs.COMBAT)
-            .icon(() -> STEEL_INGOT.get().getDefaultInstance())
+            .icon(() -> IndustriaItems.SILVER_INGOT.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
-                output.accept(STEEL_INGOT.get());
-                output.accept(STEEL_BLOCK_ITEM.get());
-                output.accept(SILVER_INGOT.get());
-                output.accept(SILVER_ORE_ITEM.get());
-                output.accept(WRENCH.get());
+                output.accept(IndustriaItems.STEEL_INGOT.get());
+                output.accept(IndustriaBlocks.STEEL_BLOCK_ITEM.get());
+                output.accept(IndustriaItems.SILVER_INGOT.get());
+                output.accept(IndustriaBlocks.SILVER_ORE_ITEM.get());
+                output.accept(IndustriaItems.WRENCH.get());
 
-                output.accept(COKE_BRICK_ITEM.get());
-                output.accept(BASIC_CONTROLLER_ITEM.get());
-                output.accept(STELL_SCAFFOLDING_ITEM.get());
+                output.accept(IndustriaBlocks.COKE_BRICK_ITEM.get());
+                output.accept(IndustriaBlocks.BASIC_CONTROLLER_ITEM.get());
+                output.accept(IndustriaBlocks.STELL_SCAFFOLDING_ITEM.get());
 
             }
             ).build());
 
     public static void init(IEventBus modEventBus) {
+        IndustriaBlocks.init(modEventBus);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         ENTITY_TYPES.register(modEventBus);
