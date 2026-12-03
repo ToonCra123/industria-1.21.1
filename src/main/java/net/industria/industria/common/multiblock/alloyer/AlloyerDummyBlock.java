@@ -7,5 +7,4 @@ public class AlloyerDummyBlock extends Block {
         super(properties);
     }
 
-
 }

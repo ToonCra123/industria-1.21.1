@@ -6,4 +6,5 @@ public class AlloyerControllerBlock extends Block {
     public AlloyerControllerBlock(Properties properties) {
         super(properties);
     }
+
 }
