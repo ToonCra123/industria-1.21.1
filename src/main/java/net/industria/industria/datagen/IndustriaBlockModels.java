@@ -19,6 +19,10 @@ public class IndustriaBlockModels extends BlockStateProvider {
         simpleBlock(Registration.COKE_OVEN_BLOCK.get(), cokeOvenModel);
         simpleBlock(Registration.COKE_OVEN_CONTROLLER_BLOCK.get(), cokeOvenModel);
 
+        var alloyerModel = models().getExistingFile(modLoc("block/alloyer"));
+        simpleBlock(Registration.ALLOYER_BLOCK.get(), alloyerModel);
+        simpleBlock(Registration.ALLOYER_CONTROLLER_BLOCK.get(), alloyerModel);
+
         simpleBlock(IndustriaBlocks.STEEL_BLOCK.get());
         simpleBlock(IndustriaBlocks.SILVER_ORE.get());
         simpleBlock(IndustriaBlocks.BASIC_CONTROLLER.get());

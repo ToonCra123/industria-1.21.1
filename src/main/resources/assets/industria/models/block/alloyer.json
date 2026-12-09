@@ -1,0 +1,10 @@
+{
+  "loader": "industria:split",
+  "model": "industria:models/multiblock/alloyer/alloyer.obj",
+  "size": [3, 2, 2],
+  "render_type": "minecraft:solid",
+  "flip_v": true,
+  "textures": {
+    "particle": "industria:block/steel_block"
+  }
+}

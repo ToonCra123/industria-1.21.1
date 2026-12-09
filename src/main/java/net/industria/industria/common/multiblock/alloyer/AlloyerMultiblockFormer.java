@@ -7,13 +7,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 public class AlloyerMultiblockFormer extends MultiblockFormer {
-    public static final AlloyerMultiblockFormer FORMER = new AlloyerMultiblockFormer();
+    public static final BlockPos OFFSET = new BlockPos(1,0,0);
 
-    private static final int X_SIZE = 3;
-    private static final int Y_SIZE = 2;
-    private static final int Z_SIZE = 2;
+    public static final AlloyerMultiblockFormer FORMER = new AlloyerMultiblockFormer();
 
 
     private AlloyerMultiblockFormer() {
@@ -40,7 +39,7 @@ public class AlloyerMultiblockFormer extends MultiblockFormer {
                         IndustriaBlocks.STEEL_BLOCK.get(),
                         IndustriaBlocks.STEEL_SCAFFOLDING.get()
                 },
-                new BlockPos(1, 0, 0)
+                OFFSET
         );
     }
 
@@ -49,7 +48,59 @@ public class AlloyerMultiblockFormer extends MultiblockFormer {
             Level world, Direction facing,
             BlockPos origin) {
 
-        // TODO: Replace blocks with formed Alloyer parts.
+        BlockPos controllerPos = getWorldPos(
+                origin, facing, 1, 0, 0
+        );
+
+        // Place the controller first.
+        world.setBlock(
+                controllerPos,
+                Registration.ALLOYER_CONTROLLER_BLOCK.get()
+                        .defaultBlockState()
+                        .setValue(BlockStateProperties.HORIZONTAL_FACING, facing),
+                Block.UPDATE_ALL
+        );
+
+        if (!(world.getBlockEntity(controllerPos)
+                instanceof AlloyerControllerBlockEntity controller)) {
+            return false;
+        }
+
+        // Replace the remaining blocks with dummies.
+        for (int z = 0; z < Z_SIZE; z++) {
+            for (int y = 0; y < Y_SIZE; y++) {
+                for (int x = 0; x < X_SIZE; x++) {
+
+                    BlockPos pos = getWorldPos(
+                            origin, facing, x, y, z
+                    );
+
+                    if (pos.equals(controllerPos)) {
+                        continue;
+                    }
+
+                    world.setBlock(
+                            pos,
+                            Registration.ALLOYER_BLOCK.get()
+                                    .defaultBlockState()
+                                    .setValue(
+                                            BlockStateProperties.HORIZONTAL_FACING,
+                                            facing
+                                    ),
+                            Block.UPDATE_ALL
+                    );
+
+                    if (world.getBlockEntity(pos)
+                            instanceof AlloyerDummyBlockEntity dummy) {
+
+                        dummy.setControllerPos(controllerPos);
+                        dummy.setChanged();
+                    }
+                }
+            }
+        }
+
+        controller.setChanged();
 
         return true;
     }

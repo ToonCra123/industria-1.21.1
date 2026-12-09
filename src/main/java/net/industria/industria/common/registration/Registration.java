@@ -4,6 +4,10 @@ import net.industria.industria.Industria;
 import net.industria.industria.common.block.CokeBrickBlock;
 import net.industria.industria.common.container.CokeOvenContainer;
 import net.industria.industria.common.item.WrenchItem;
+import net.industria.industria.common.multiblock.alloyer.AlloyerControllerBlock;
+import net.industria.industria.common.multiblock.alloyer.AlloyerControllerBlockEntity;
+import net.industria.industria.common.multiblock.alloyer.AlloyerDummyBlock;
+import net.industria.industria.common.multiblock.alloyer.AlloyerDummyBlockEntity;
 import net.industria.industria.common.multiblock.cokeoven.CokeOvenBlock;
 import net.industria.industria.common.multiblock.cokeoven.CokeOvenControllerBlock;
 import net.industria.industria.common.multiblock.cokeoven.CokeOvenMultiblockController;
@@ -58,6 +62,16 @@ public class Registration {
             BlockBehaviour.Properties.of().strength(2.0f).noOcclusion());
     public static final Supplier<BlockEntityType<CokeOvenMultiblockDummy>> COKE_OVEN_BLOCK_ENTITY = BLOCK_ENTITIES.register("coke_oven_dummy_block_entity",
             () -> BlockEntityType.Builder.of(CokeOvenMultiblockDummy::new, COKE_OVEN_BLOCK.get()).build(null));
+
+    public static final DeferredBlock<AlloyerControllerBlock> ALLOYER_CONTROLLER_BLOCK = BLOCKS.registerBlock("alloyer_controller", AlloyerControllerBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.METAL).noOcclusion());
+    public static final Supplier<BlockEntityType<AlloyerControllerBlockEntity>> ALLOYER_CONTROLLER_BLOCK_ENTITY = BLOCK_ENTITIES.register("alloyer_controller_block_entity",
+            () -> BlockEntityType.Builder.of(AlloyerControllerBlockEntity::new, ALLOYER_CONTROLLER_BLOCK.get()).build(null));
+    public static final DeferredBlock<AlloyerDummyBlock> ALLOYER_BLOCK = BLOCKS.registerBlock("alloyer_block", AlloyerDummyBlock::new,
+            BlockBehaviour.Properties.of().sound(SoundType.METAL).noOcclusion());
+    public static final Supplier<BlockEntityType<AlloyerDummyBlockEntity>> ALLOYER_BLOCK_ENTITY = BLOCK_ENTITIES.register("alloyer_dummy_block_entity",
+            () -> BlockEntityType.Builder.of(AlloyerDummyBlockEntity::new, ALLOYER_BLOCK.get()).build(null));
+
 
     // Displays for MB
     public static final DeferredItem<Item> BLAST_FURNACE_DISPLAY =
