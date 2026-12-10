@@ -1,25 +1,23 @@
+# Industria
 
-Installation information
-=======
+Industria is Mykull's industrial Minecraft mod for NeoForge on Minecraft 1.21.1. It adds a multiblock Blast Furnace, Blast Bricks, a Working Wrench, and crafting materials such as steel ingots and steel rods.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Install
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+1. Set up a Minecraft 1.21.1 instance with Java 21 and NeoForge 21.1.266 or newer in the 21.1 series.
+2. Place the Industria JAR in the instance's `mods` folder and launch Minecraft.
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+## Build from source
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+With JDK 21 installed, run these commands from the repository root:
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+```sh
+bash gradlew build
+bash gradlew runClient
+```
+
+The build puts the mod JAR in `build/libs/`. Use `runClient` to launch a development client. On Windows, use `gradlew.bat` in place of `bash gradlew`.
+
+## License
+
+Industria is licensed under the [GNU General Public License, version 3 only](LICENSE). The original NeoForge template files are covered by the [template's MIT notice](TEMPLATE_LICENSE.txt).

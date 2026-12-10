@@ -29,5 +29,6 @@ public class IndustriaRecipes extends RecipeProvider {
                 .define('S', IndustriaItems.STEEL_INGOT.get())
                 .unlockedBy("has_steel", has(IndustriaItems.STEEL_INGOT.get()))
                 .save(output);
+
     }
 }

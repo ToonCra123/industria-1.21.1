@@ -20,6 +20,9 @@ public class IndustriaItemModels extends ItemModelProvider {
         basicItem(IndustriaItems.STEEL_INGOT.get());
         basicItem(IndustriaItems.WRENCH.get());
         basicItem(IndustriaItems.SILVER_INGOT.get());
+        basicItem(IndustriaItems.BRONZE_INGOT.get());
+        basicItem(IndustriaItems.STEEL_ROD.get());
+        basicItem(IndustriaItems.TIN_INGOT.get());
 
         // Block Items
         withExistingParent(IndustriaBlocks.COKE_BRICK.getId().getPath(), modLoc("block/coke_brick"));

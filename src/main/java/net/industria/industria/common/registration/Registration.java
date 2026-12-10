@@ -49,7 +49,17 @@ public class Registration {
                     Industria.MODID
             );
 
-    // Multiblock Blocks
+
+    /*
+     ***********************************************************
+     *
+     *
+     *                     Multiblocks
+     *
+     *
+     ***********************************************************
+     */
+    // Blast Furnace TODO: Rename from coke oven to blast furnace
     public static final DeferredBlock<CokeOvenControllerBlock> COKE_OVEN_CONTROLLER_BLOCK = BLOCKS.registerBlock("coke_oven_controller", CokeOvenControllerBlock::new,
             BlockBehaviour.Properties.of().strength(2.0f).noOcclusion());
     public static final Supplier<BlockEntityType<CokeOvenMultiblockController>> COKE_OVEN_CONTROLLER_BLOCK_ENTITY = BLOCK_ENTITIES.register("coke_oven_controller_block_entity",
@@ -59,6 +69,7 @@ public class Registration {
     public static final Supplier<BlockEntityType<CokeOvenMultiblockDummy>> COKE_OVEN_BLOCK_ENTITY = BLOCK_ENTITIES.register("coke_oven_dummy_block_entity",
             () -> BlockEntityType.Builder.of(CokeOvenMultiblockDummy::new, COKE_OVEN_BLOCK.get()).build(null));
 
+    // Alloyer
     public static final DeferredBlock<AlloyerControllerBlock> ALLOYER_CONTROLLER_BLOCK = BLOCKS.registerBlock("alloyer_controller", AlloyerControllerBlock::new,
             BlockBehaviour.Properties.of().sound(SoundType.METAL).noOcclusion());
     public static final Supplier<BlockEntityType<AlloyerControllerBlockEntity>> ALLOYER_CONTROLLER_BLOCK_ENTITY = BLOCK_ENTITIES.register("alloyer_controller_block_entity",
@@ -68,19 +79,34 @@ public class Registration {
     public static final Supplier<BlockEntityType<AlloyerDummyBlockEntity>> ALLOYER_BLOCK_ENTITY = BLOCK_ENTITIES.register("alloyer_dummy_block_entity",
             () -> BlockEntityType.Builder.of(AlloyerDummyBlockEntity::new, ALLOYER_BLOCK.get()).build(null));
 
-
     // Displays for MB
     public static final DeferredItem<Item> BLAST_FURNACE_DISPLAY =
             ITEMS.register("coke_oven_display",
                     () -> new Item(new Item.Properties()));
 
-    // menus
+    /*
+     ***********************************************************
+     *
+     *
+     *                     Menus
+     *
+     *
+     ***********************************************************
+     */
     public static final Supplier<MenuType<CokeOvenContainer>> COKE_OVEN_CONTAINER = MENU_TYPES.register("coke_oven_block",
             () -> IMenuTypeExtension.create((windowId, inv, data) -> new CokeOvenContainer(windowId, inv.player, data.readBlockPos())));
 
 
 
-    // Recipes Types
+    /*
+     ***********************************************************
+     *
+     *
+     *                     Recipes
+     *
+     *
+     ***********************************************************
+     */
     public static final Supplier<RecipeType<BlastFurnaceRecipe>>
             BLAST_FURNACE_RECIPE_TYPE =
             RECIPE_TYPES.register("blast_furnace",
@@ -99,8 +125,12 @@ public class Registration {
                 output.accept(IndustriaItems.STEEL_INGOT.get());
                 output.accept(IndustriaBlocks.STEEL_BLOCK_ITEM.get());
                 output.accept(IndustriaItems.SILVER_INGOT.get());
-                output.accept(IndustriaBlocks.SILVER_ORE_ITEM.get());
+                output.accept(IndustriaItems.STEEL_ROD.get());
+                output.accept(IndustriaItems.BRONZE_INGOT.get());
+                output.accept(IndustriaItems.TIN_INGOT.get());
                 output.accept(IndustriaItems.WRENCH.get());
+
+                output.accept(IndustriaBlocks.SILVER_ORE_ITEM.get());
 
                 output.accept(IndustriaBlocks.COKE_BRICK_ITEM.get());
                 output.accept(IndustriaBlocks.BASIC_CONTROLLER_ITEM.get());

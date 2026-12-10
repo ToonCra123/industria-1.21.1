@@ -1,6 +1,6 @@
 {
   "loader": "neoforge:obj",
-  "model": "industria:models/multiblock/coke_oven.obj",
+  "model": "industria:models/multiblock/blast_oven/coke_oven.obj",
   "flip_v": true,
   "display": {
     "gui": {
