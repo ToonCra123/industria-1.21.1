@@ -19,7 +19,6 @@ public class AlloyerDummyBlockEntity extends BlockEntity {
     private BlockPos controllerPos;
 
     private static final int X_SIZE = 3;
-    private static final int Y_SIZE = 2;
     private static final int Z_SIZE = 2;
 
 
@@ -55,16 +54,7 @@ public class AlloyerDummyBlockEntity extends BlockEntity {
 
         BlockPos offset = AlloyerMultiblockFormer.OFFSET;
 
-        int x = offset.getX();
-        int y = offset.getY();
-        int z = offset.getZ();
-
-        BlockPos rotatedOffset = switch (facing) {
-            case EAST  -> new BlockPos(Z_SIZE - 1 - z, y, x);
-            case SOUTH -> new BlockPos(X_SIZE - 1 - x, y, Z_SIZE - 1 - z);
-            case WEST  -> new BlockPos(z, y, X_SIZE - 1 - x);
-            default    -> offset;
-        };
+        BlockPos rotatedOffset = AlloyerMultiblockFormer.getRotatedOffset(facing, offset);
 
         return getBlockPos()
                 .subtract(controllerPos)

@@ -7,9 +7,9 @@ import net.minecraft.world.level.block.Block;
 
 public abstract class MultiblockFormer {
 
-    protected final int X_SIZE;
-    protected final int Y_SIZE;
-    protected final int Z_SIZE;
+    public final int X_SIZE;
+    public final int Y_SIZE;
+    public final int Z_SIZE;
 
     protected final Block[] BLOCK_LIST;
     protected final BlockPos CONTROLLER_OFFSET;

@@ -104,4 +104,17 @@ public class AlloyerMultiblockFormer extends MultiblockFormer {
 
         return true;
     }
+
+    public static BlockPos getRotatedOffset(Direction facing, BlockPos offset) {
+        int x = offset.getX();
+        int y = offset.getY();
+        int z = offset.getZ();
+
+        return switch (facing) {
+            case EAST  -> new BlockPos(AlloyerMultiblockFormer.FORMER.Z_SIZE - 1 - z, y, x);
+            case SOUTH -> new BlockPos(AlloyerMultiblockFormer.FORMER.X_SIZE - 1 - x, y, AlloyerMultiblockFormer.FORMER.Z_SIZE - 1 - z);
+            case WEST  -> new BlockPos(z, y, AlloyerMultiblockFormer.FORMER.X_SIZE - 1 - x);
+            default    -> offset;
+        };
+    }
 }
