@@ -1,6 +1,6 @@
 package net.industria.industria.common.multiblock.cokeoven;
 
-import net.industria.industria.common.container.CokeOvenContainer;
+import net.industria.industria.common.container.blastfurnace.CokeOvenContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;

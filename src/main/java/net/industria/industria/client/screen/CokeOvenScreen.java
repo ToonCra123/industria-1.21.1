@@ -1,7 +1,7 @@
 package net.industria.industria.client.screen;
 
 import net.industria.industria.Industria;
-import net.industria.industria.common.container.CokeOvenContainer;
+import net.industria.industria.common.container.blastfurnace.CokeOvenContainer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;

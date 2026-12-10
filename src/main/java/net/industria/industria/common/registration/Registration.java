@@ -1,9 +1,7 @@
 package net.industria.industria.common.registration;
 
 import net.industria.industria.Industria;
-import net.industria.industria.common.block.CokeBrickBlock;
-import net.industria.industria.common.container.CokeOvenContainer;
-import net.industria.industria.common.item.WrenchItem;
+import net.industria.industria.common.container.blastfurnace.CokeOvenContainer;
 import net.industria.industria.common.multiblock.alloyer.AlloyerControllerBlock;
 import net.industria.industria.common.multiblock.alloyer.AlloyerControllerBlockEntity;
 import net.industria.industria.common.multiblock.alloyer.AlloyerDummyBlock;
@@ -22,12 +20,10 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.*;
 

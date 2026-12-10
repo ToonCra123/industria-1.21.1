@@ -1,4 +1,4 @@
-package net.industria.industria.common.container;
+package net.industria.industria.common.container.blastfurnace;
 
 import net.industria.industria.common.registration.Registration;
 import net.industria.industria.common.multiblock.cokeoven.CokeOvenMultiblockController;
