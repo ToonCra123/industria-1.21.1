@@ -33,8 +33,8 @@ public class CokeOvenMultiblockController extends BlockEntity {
 
     public static final String ITEMS_TAG = "Inventory";
 
-    private ItemStackHandler items = createItemHandler();
-    private Lazy<IItemHandler> itemHandler = Lazy.of(() -> items);
+    private final ItemStackHandler items = createItemHandler();
+    private final Lazy<IItemHandler> itemHandler = Lazy.of(() -> items);
 
     public static final int SLOT_COUNT = 4;
     public static final int IO_1_SLOT = 0;
@@ -398,8 +398,6 @@ public class CokeOvenMultiblockController extends BlockEntity {
             }
         }
     }
-
-
 
     public int getProgress() {
         return progress;
