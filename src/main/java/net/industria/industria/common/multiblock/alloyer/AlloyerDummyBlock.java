@@ -36,4 +36,6 @@ public class AlloyerDummyBlock extends Block implements EntityBlock {
         super.createBlockStateDefinition(builder);
         builder.add(FACING);
     }
+
+
 }

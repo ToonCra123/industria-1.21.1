@@ -25,6 +25,7 @@ public class AlloyerContainer extends AbstractContainerMenu {
         if (player.level().getBlockEntity(pos) instanceof AlloyerControllerBlockEntity alloyer) {
 
         }
+        layoutPlayerInventorySlots(player.getInventory(), 8, 84);
     }
 
     private int addSlotRange(Container playerInventory, int index, int x, int y, int amount, int dx) {
